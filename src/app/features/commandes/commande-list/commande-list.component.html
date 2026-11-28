@@ -1,0 +1,75 @@
+<div class="page-header">
+  <div>
+    <h2>Commandes</h2>
+    <p>Suivi des commandes clients</p>
+  </div>
+  <a routerLink="/admin/commandes/nouvelle" class="btn btn-primary">+ Nouvelle commande</a>
+</div>
+
+<p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && commandes.length > 0">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Client</th>
+        <th>Rôle</th>
+        <th>Total</th>
+        <th>État</th>
+        <th>Livraison</th>
+        <th>Actions</th>
+        <th>Facture</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of commandes">
+        <td>{{ c.dateCommande | date:'dd/MM/yyyy' }}</td>
+        <td>{{ c.client?.nom }} {{ c.client?.prenom }}</td>
+        <td>{{ roleLabel(c) }}</td>
+        <td>{{ total(c) | number:'1.0-0' }} FCFA</td>
+        <td><span class="badge" [ngClass]="etatClass(c.etat)">{{ etatLabel(c.etat) }}</span></td>
+        <td class="livraison-cell">
+          <ng-container *ngIf="c.adresseLivraison; else pasDeLivraison">
+            <div>{{ modePaiementLabel(c.modePaiement) }}</div>
+            <div class="adresse">{{ c.adresseLivraison }}</div>
+            <div class="tel">{{ c.telephoneLivraison }}</div>
+          </ng-container>
+          <ng-template #pasDeLivraison><span class="text-muted">—</span></ng-template>
+        </td>
+        <td class="actions">
+          <ng-container *ngIf="c.etat === 'en_attente'">
+            <button
+              class="btn btn-success btn-sm"
+              [disabled]="actionId === c.id"
+              (click)="valider(c)"
+            >
+              {{ actionId === c.id ? '…' : 'Valider' }}
+            </button>
+            <button
+              class="btn btn-danger btn-sm"
+              [disabled]="actionId === c.id"
+              (click)="annuler(c)"
+            >
+              Annuler
+            </button>
+          </ng-container>
+          <span *ngIf="c.etat !== 'en_attente'" class="text-muted">—</span>
+        </td>
+        <td>
+          <a *ngIf="c.facture" [href]="c.facture.cheminPDF" target="_blank" class="btn btn-outline btn-sm">Voir le PDF</a>
+          <button
+            *ngIf="!c.facture && c.etat === 'validee'"
+            class="btn btn-success btn-sm"
+            [disabled]="generatingId === c.id"
+            (click)="genererFacture(c)"
+          >
+            {{ generatingId === c.id ? 'Génération…' : 'Générer la facture' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && commandes.length === 0">Aucune commande enregistrée.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

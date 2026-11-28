@@ -1,0 +1,53 @@
+<div class="page-header">
+  <div>
+    <h2>Produits</h2>
+    <p>Catalogue de la quincaillerie et suivi du stock</p>
+  </div>
+  <a routerLink="/admin/produits/nouveau" class="btn btn-primary">+ Nouveau produit</a>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <input
+      type="text"
+      placeholder="Rechercher une référence ou une désignation…"
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+    />
+    <button class="btn btn-outline btn-sm" (click)="onSearch()">Rechercher</button>
+  </div>
+
+  <table class="qtl-table" *ngIf="!loading && produits.length > 0">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Référence</th>
+        <th>Désignation</th>
+        <th>Catégorie</th>
+        <th>Prix vente</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of produits">
+        <td class="photo-cell">
+          <img *ngIf="p.photo" [src]="p.photo" alt="{{ p.designation }}" />
+          <span *ngIf="!p.photo" class="photo-placeholder-sm">📦</span>
+        </td>
+        <td>{{ p.reference }}</td>
+        <td>{{ p.designation }}</td>
+        <td>{{ p.categorie?.nom || '—' }}</td>
+        <td>{{ p.prixVente | number:'1.0-0' }} FCFA</td>
+        <td><span class="badge" [ngClass]="stockClass(p)">{{ p.quantiteStock }}</span></td>
+        <td class="actions">
+          <a [routerLink]="['/admin/produits', p.id, 'modifier']" class="btn btn-outline btn-sm">Modifier</a>
+          <button class="btn btn-danger btn-sm" (click)="supprimer(p)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && produits.length === 0">Aucun produit trouvé.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

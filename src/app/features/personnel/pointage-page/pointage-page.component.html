@@ -1,0 +1,55 @@
+<div class="page-header">
+  <div>
+    <h2>Pointage du personnel</h2>
+    <p>Marquer la présence du jour pour chaque employé</p>
+  </div>
+  <a routerLink="/admin/personnel" class="btn btn-outline">Retour au personnel</a>
+</div>
+
+<div class="card date-card">
+  <label for="date">Date du pointage</label>
+  <input id="date" type="date" [(ngModel)]="date" (change)="fetch()" />
+</div>
+
+<div class="card" *ngIf="!loading && lignes.length > 0">
+  <table class="qtl-table">
+    <thead>
+      <tr><th>Employé</th><th>Poste</th><th>Statut actuel</th><th>Marquer comme…</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let l of lignes">
+        <td>{{ l.personnel.nom }} {{ l.personnel.prenom }}</td>
+        <td>{{ l.personnel.poste }}</td>
+        <td><span class="badge" [ngClass]="statutClass(l.statut)">{{ statutLabel(l.statut) }}</span></td>
+        <td class="actions">
+          <button
+            class="btn btn-success btn-sm"
+            [disabled]="savingId === l.personnel.id"
+            (click)="pointer(l, 'present')"
+          >
+            Présent
+          </button>
+          <button
+            class="btn btn-outline btn-sm"
+            [disabled]="savingId === l.personnel.id"
+            (click)="pointer(l, 'retard')"
+          >
+            Retard
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            [disabled]="savingId === l.personnel.id"
+            (click)="pointer(l, 'absent')"
+          >
+            Absent
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="!loading && lignes.length === 0">
+  <p>Aucun employé enregistré.</p>
+</div>
+<p *ngIf="loading">Chargement…</p>

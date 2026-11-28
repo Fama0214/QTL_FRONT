@@ -1,0 +1,76 @@
+<div class="page-header">
+  <div><h2>Votre panier</h2></div>
+</div>
+
+<div class="card" *ngIf="succes">
+  <p class="succes-msg">Votre commande a bien été enregistrée ! Elle sera traitée par notre équipe.</p>
+  <a routerLink="/mes-commandes" class="btn btn-primary">Voir mes commandes</a>
+</div>
+
+<ng-container *ngIf="!succes">
+  <div class="card" *ngIf="panier.items().length > 0">
+    <table class="qtl-table">
+      <thead>
+        <tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ligne of panier.items()">
+          <td>{{ ligne.produit.designation }}</td>
+          <td>{{ ligne.produit.prixVente | number:'1.0-0' }} FCFA</td>
+          <td class="qte-cell">
+            <button class="btn btn-outline btn-sm" (click)="decrementer(ligne.produit.id, ligne.quantite)">−</button>
+            {{ ligne.quantite }}
+            <button class="btn btn-outline btn-sm" (click)="incrementer(ligne.produit.id, ligne.quantite)">+</button>
+          </td>
+          <td>{{ (ligne.produit.prixVente * ligne.quantite) | number:'1.0-0' }} FCFA</td>
+          <td><button class="btn btn-danger btn-sm" (click)="retirer(ligne.produit.id)">Retirer</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-row">Total : <strong>{{ panier.totalGeneral() | number:'1.0-0' }} FCFA</strong></div>
+
+    <div class="livraison-form" [formGroup]="form">
+      <h3>Informations de livraison</h3>
+
+      <div class="form-field">
+        <label for="mode_paiement">Mode de paiement</label>
+        <select id="mode_paiement" formControlName="mode_paiement">
+          <option value="especes">Espèces à la livraison</option>
+          <option value="mobile_money">Mobile Money (Orange Money, Wave…)</option>
+          <option value="virement">Virement bancaire</option>
+          <option value="cheque">Chèque</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="adresse_livraison">Adresse de livraison</label>
+        <input
+          id="adresse_livraison"
+          type="text"
+          formControlName="adresse_livraison"
+          placeholder="Quartier, rue, point de repère…"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="telephone_livraison">Téléphone de contact pour la livraison</label>
+        <input id="telephone_livraison" type="text" formControlName="telephone_livraison" placeholder="77 000 00 00" />
+      </div>
+    </div>
+
+    <p class="form-error" *ngIf="erreur">{{ erreur }}</p>
+
+    <div class="actions">
+      <a routerLink="/catalogue" class="btn btn-outline">Continuer mes achats</a>
+      <button class="btn btn-success" [disabled]="envoi" (click)="validerCommande()">
+        {{ envoi ? 'Envoi…' : 'Valider ma commande' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="panier.items().length === 0">
+    <p>Votre panier est vide.</p>
+    <a routerLink="/catalogue" class="btn btn-primary">Parcourir le catalogue</a>
+  </div>
+</ng-container>

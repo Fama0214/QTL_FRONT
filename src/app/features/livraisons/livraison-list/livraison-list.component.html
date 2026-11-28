@@ -1,0 +1,55 @@
+<div class="page-header">
+  <div>
+    <h2>Bons de livraison</h2>
+    <p>Génération et suivi des livraisons pour les commandes validées</p>
+  </div>
+</div>
+
+<p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="card" *ngIf="!loading && commandesValideesSansBon.length > 0">
+  <h3>Commandes validées en attente de bon de livraison</h3>
+  <table class="qtl-table">
+    <thead>
+      <tr><th>Date</th><th>Client</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of commandesValideesSansBon">
+        <td>{{ c.dateCommande | date:'dd/MM/yyyy' }}</td>
+        <td>{{ c.client?.nom }} {{ c.client?.prenom }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm" [disabled]="creatingId === c.id" (click)="creerBon(c)">
+            {{ creatingId === c.id ? 'Création…' : 'Générer le bon' }}
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Bons de livraison</h3>
+  <table class="qtl-table" *ngIf="!loading && bons.length > 0">
+    <thead>
+      <tr><th>Date</th><th>Client</th><th>Statut</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of bons">
+        <td>{{ b.dateLivraison | date:'dd/MM/yyyy' }}</td>
+        <td>{{ b.commande?.client?.nom }} {{ b.commande?.client?.prenom }}</td>
+        <td>
+          <span class="badge" [ngClass]="b.statut === 'livre' ? 'badge-success' : 'badge-warning'">
+            {{ b.statut === 'livre' ? 'Livré' : 'Préparé' }}
+          </span>
+        </td>
+        <td>
+          <button *ngIf="b.statut === 'prepare'" class="btn btn-success btn-sm" (click)="marquerLivre(b)">
+            Marquer comme livré
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && bons.length === 0">Aucun bon de livraison généré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

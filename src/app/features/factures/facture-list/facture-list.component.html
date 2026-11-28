@@ -1,0 +1,29 @@
+<div class="page-header">
+  <div>
+    <h2>Factures</h2>
+    <p>Historique des factures générées</p>
+  </div>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && factures.length > 0">
+    <thead>
+      <tr><th>N°</th><th>Date d'émission</th><th>Total</th><th>E-mail envoyé</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of factures">
+        <td>#{{ f.id }}</td>
+        <td>{{ f.dateEmission | date:'dd/MM/yyyy' }}</td>
+        <td>{{ f.total | number:'1.0-0' }} FCFA</td>
+        <td>
+          <span class="badge" [ngClass]="f.emailEnvoye ? 'badge-success' : 'badge-neutral'">
+            {{ f.emailEnvoye ? 'Envoyé' : 'Non envoyé' }}
+          </span>
+        </td>
+        <td><a [href]="telechargerUrl(f)" target="_blank" class="btn btn-outline btn-sm">Télécharger le PDF</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && factures.length === 0">Aucune facture générée pour le moment.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

@@ -1,0 +1,27 @@
+<div class="page-header">
+  <div>
+    <h2>Mouvements de stock</h2>
+    <p>Historique complet des entrées, sorties et ajustements</p>
+  </div>
+  <a routerLink="/admin/stock/ajustement" class="btn btn-primary">+ Ajustement manuel</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && mouvements.length > 0">
+    <thead>
+      <tr><th>Date</th><th>Produit</th><th>Type</th><th>Quantité</th><th>Motif</th><th>Utilisateur</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of mouvements">
+        <td>{{ m.dateMouvement | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ m.produit?.designation }}</td>
+        <td><span class="badge" [ngClass]="typeClass(m.type)">{{ typeLabel(m.type) }}</span></td>
+        <td>{{ m.quantite }}</td>
+        <td>{{ m.motif }}</td>
+        <td>{{ m.utilisateur?.nom || '—' }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && mouvements.length === 0">Aucun mouvement enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

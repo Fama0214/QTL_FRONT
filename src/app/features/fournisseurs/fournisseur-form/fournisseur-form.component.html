@@ -1,0 +1,28 @@
+<div class="page-header">
+  <div><h2>{{ isEdit ? 'Modifier le fournisseur' : 'Nouveau fournisseur' }}</h2></div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field">
+    <label for="nom">Nom</label>
+    <input id="nom" type="text" formControlName="nom" />
+  </div>
+  <div class="form-field">
+    <label for="contact">Contact (téléphone / e-mail)</label>
+    <input id="contact" type="text" formControlName="contact" />
+  </div>
+  <div class="form-field">
+    <label for="adresse">Adresse</label>
+    <input id="adresse" type="text" formControlName="adresse" />
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+
+  <div class="form-actions">
+    <a routerLink="/admin/fournisseurs" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

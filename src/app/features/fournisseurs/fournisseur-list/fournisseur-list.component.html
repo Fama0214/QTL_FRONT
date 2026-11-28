@@ -1,0 +1,25 @@
+<div class="page-header">
+  <div>
+    <h2>Fournisseurs</h2>
+    <p>Partenaires d'approvisionnement de la quincaillerie</p>
+  </div>
+  <a routerLink="/admin/fournisseurs/nouveau" class="btn btn-primary">+ Nouveau fournisseur</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && fournisseurs.length > 0">
+    <thead>
+      <tr><th>Nom</th><th>Contact</th><th>Adresse</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of fournisseurs">
+        <td>{{ f.nom }}</td>
+        <td>{{ f.contact }}</td>
+        <td>{{ f.adresse }}</td>
+        <td><a [routerLink]="['/admin/fournisseurs', f.id, 'modifier']" class="btn btn-outline btn-sm">Modifier</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && fournisseurs.length === 0">Aucun fournisseur enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

@@ -1,0 +1,31 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">QTL</div>
+    <h1>Quincaillerie Takku Liggey</h1>
+    <p class="subtitle">Connectez-vous pour accéder à votre espace de gestion</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-field">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" formControlName="email" placeholder="nom@qtl.sn" />
+        <span class="form-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Veuillez saisir une adresse e-mail valide.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="motDePasse">Mot de passe</label>
+        <input id="motDePasse" type="password" formControlName="motDePasse" placeholder="••••••••" />
+        <span class="form-error" *ngIf="form.get('motDePasse')?.touched && form.get('motDePasse')?.invalid">
+          Le mot de passe doit contenir au moins 6 caractères.
+        </span>
+      </div>
+
+      <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+        {{ loading ? 'Connexion en cours…' : 'Se connecter' }}
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="page-header">
+  <div>
+    <h2>Clients</h2>
+    <p>Fiches clients de la quincaillerie</p>
+  </div>
+  <a routerLink="/admin/clients/nouveau" class="btn btn-primary">+ Nouveau client</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && clients.length > 0">
+    <thead>
+      <tr><th>Nom</th><th>Téléphone</th><th>E-mail</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clients">
+        <td>{{ c.nom }} {{ c.prenom }}</td>
+        <td>{{ c.telephone }}</td>
+        <td>{{ c.email || '—' }}</td>
+        <td class="actions">
+          <a [routerLink]="['/admin/clients', c.id, 'modifier']" class="btn btn-outline btn-sm">Modifier</a>
+          <button class="btn btn-danger btn-sm" (click)="supprimer(c)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && clients.length === 0">Aucun client enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

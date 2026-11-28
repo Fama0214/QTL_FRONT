@@ -1,0 +1,29 @@
+<div class="page-header">
+  <div>
+    <h2>Charges</h2>
+    <p>Loyer, salaires, électricité et autres dépenses de fonctionnement</p>
+  </div>
+  <a routerLink="/admin/charges/nouvelle" class="btn btn-primary">+ Nouvelle charge</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && charges.length > 0">
+    <thead>
+      <tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Montant</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of charges">
+        <td>{{ c.dateCharge | date:'dd/MM/yyyy' }}</td>
+        <td>{{ c.libelle }}</td>
+        <td><span class="badge badge-neutral">{{ c.categorie }}</span></td>
+        <td>{{ c.montant | number:'1.0-0' }} FCFA</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="3">Total des charges</td>
+        <td>{{ total | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && charges.length === 0">Aucune charge enregistrée.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

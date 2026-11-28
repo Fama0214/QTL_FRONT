@@ -1,0 +1,40 @@
+<div class="page-header">
+  <div>
+    <h2>Catalogue</h2>
+    <p>Parcourez nos produits et ajoutez-les à votre panier</p>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input
+    type="text"
+    placeholder="Rechercher un produit…"
+    [(ngModel)]="search"
+    (keyup.enter)="fetch()"
+  />
+  <select [(ngModel)]="categorieId" (ngModelChange)="onCategorieChange()">
+    <option [ngValue]="null">Toutes les catégories</option>
+    <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.nom }}</option>
+  </select>
+  <button class="btn btn-outline" (click)="fetch()">Rechercher</button>
+</div>
+
+<div class="produits-grid" *ngIf="!loading">
+  <div class="card produit-card" *ngFor="let p of produits">
+    <div class="produit-image">
+      <img *ngIf="p.photo" [src]="p.photo" alt="{{ p.designation }}" />
+      <span *ngIf="!p.photo">📦</span>
+    </div>
+    <div class="produit-info">
+      <span class="categorie">{{ p.categorie || 'Quincaillerie' }}</span>
+      <h3>{{ p.designation }}</h3>
+      <div class="prix">{{ p.prixVente | number:'1.0-0' }} FCFA</div>
+    </div>
+    <button class="btn btn-primary btn-sm" (click)="ajouterAuPanier(p)">
+      {{ ajoutes.has(p.id) ? '✓ Ajouté' : 'Ajouter au panier' }}
+    </button>
+  </div>
+</div>
+
+<p *ngIf="!loading && produits.length === 0">Aucun produit disponible pour le moment.</p>
+<p *ngIf="loading">Chargement du catalogue…</p>

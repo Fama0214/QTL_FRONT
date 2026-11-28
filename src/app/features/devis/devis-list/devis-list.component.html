@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div>
+    <h2>Devis</h2>
+    <p>Propositions commerciales avant transformation en commande</p>
+  </div>
+  <a routerLink="/admin/devis/nouveau" class="btn btn-primary">+ Nouveau devis</a>
+</div>
+
+<p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && devisListe.length > 0">
+    <thead>
+      <tr><th>Date</th><th>Validité</th><th>Client</th><th>Total</th><th>Statut</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of devisListe">
+        <td>{{ d.dateDevis | date:'dd/MM/yyyy' }}</td>
+        <td>{{ d.dateValidite | date:'dd/MM/yyyy' }}</td>
+        <td>{{ d.client?.nom }} {{ d.client?.prenom }}</td>
+        <td>{{ total(d) | number:'1.0-0' }} FCFA</td>
+        <td><span class="badge" [ngClass]="statutClass(d.statut)">{{ statutLabel(d.statut) }}</span></td>
+        <td class="actions">
+          <ng-container *ngIf="d.statut === 'en_attente'">
+            <button class="btn btn-success btn-sm" [disabled]="actionId === d.id" (click)="accepter(d)">Accepter</button>
+            <button class="btn btn-danger btn-sm" [disabled]="actionId === d.id" (click)="refuser(d)">Refuser</button>
+          </ng-container>
+          <button
+            *ngIf="d.statut === 'accepte'"
+            class="btn btn-primary btn-sm"
+            [disabled]="actionId === d.id"
+            (click)="convertir(d)"
+          >
+            {{ actionId === d.id ? '…' : 'Convertir en commande' }}
+          </button>
+          <span *ngIf="d.statut === 'converti' || d.statut === 'refuse' || d.statut === 'expire'" class="text-muted">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && devisListe.length === 0">Aucun devis enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

@@ -1,0 +1,20 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card { display: flex; align-items: center; }
+.stat-value { font-size: 1.3rem; font-weight: 800; }
+.stat-label { font-size: .82rem; color: var(--qtl-gray); }
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--qtl-border);
+  border-radius: 8px;
+  padding: .6rem .8rem;
+  margin-bottom: 1.2rem;
+}
+
+.total-row td { font-weight: 800; background: var(--qtl-bg); }

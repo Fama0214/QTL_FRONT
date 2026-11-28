@@ -1,0 +1,10 @@
+.top-fields { margin-bottom: 1.2rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1.2rem; }
+.lignes-table select, .lignes-table input {
+  width: 100%;
+  border: 1px solid var(--qtl-border);
+  border-radius: 6px;
+  padding: .4rem .5rem;
+}
+.total-row { text-align: right; margin: 1rem 0; font-size: 1.05rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: .6rem; }

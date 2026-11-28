@@ -1,0 +1,36 @@
+<div class="page-header">
+  <div>
+    <h2>{{ isEdit ? 'Modifier le client' : 'Nouveau client' }}</h2>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="grid-2">
+    <div class="form-field">
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" formControlName="nom" />
+    </div>
+    <div class="form-field">
+      <label for="prenom">Prénom</label>
+      <input id="prenom" type="text" formControlName="prenom" />
+    </div>
+    <div class="form-field">
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" type="text" formControlName="telephone" />
+    </div>
+    <div class="form-field">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+
+  <div class="form-actions">
+    <a routerLink="/admin/clients" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

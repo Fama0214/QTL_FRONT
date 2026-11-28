@@ -1,0 +1,46 @@
+<div class="page-header">
+  <div>
+    <h2>Nouvelle opération de caisse</h2>
+    <p>Pour un mouvement manuel hors vente ou achat (dépôt, retrait, avance…)</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field">
+    <label for="type">Type d'opération</label>
+    <select id="type" formControlName="type">
+      <option value="encaissement">Encaissement (entrée d'argent)</option>
+      <option value="decaissement">Décaissement (sortie d'argent)</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="motif">Motif</label>
+    <input id="motif" type="text" formControlName="motif" />
+  </div>
+  <div class="form-field">
+    <label for="mode_paiement">Mode de paiement</label>
+    <select id="mode_paiement" formControlName="mode_paiement">
+      <option value="especes">Espèces</option>
+      <option value="cheque">Chèque</option>
+      <option value="virement">Virement bancaire</option>
+      <option value="mobile_money">Mobile Money (Orange Money, Wave…)</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="montant">Montant (FCFA)</label>
+    <input id="montant" type="number" formControlName="montant" min="0" />
+  </div>
+  <div class="form-field">
+    <label for="date_operation">Date</label>
+    <input id="date_operation" type="date" formControlName="date_operation" />
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="form-actions">
+    <a routerLink="/admin/caisse" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

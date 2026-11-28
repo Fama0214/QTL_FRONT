@@ -1,0 +1,25 @@
+<div class="page-header">
+  <div>
+    <h2>Achats</h2>
+    <p>Réceptions de marchandises auprès des fournisseurs</p>
+  </div>
+  <a routerLink="/admin/achats/nouveau" class="btn btn-primary">+ Nouvel achat</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && achats.length > 0">
+    <thead>
+      <tr><th>Date</th><th>Fournisseur</th><th>Statut</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of achats">
+        <td>{{ a.dateAchat | date:'dd/MM/yyyy' }}</td>
+        <td>{{ a.fournisseur?.nom }}</td>
+        <td><span class="badge badge-success">{{ a.statut }}</span></td>
+        <td>{{ total(a) | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && achats.length === 0">Aucun achat enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

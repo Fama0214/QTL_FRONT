@@ -1,0 +1,32 @@
+<div class="boutique-shell">
+  <header class="boutique-header">
+    <a routerLink="/catalogue" class="brand">
+      <div class="brand-logo">QTL</div>
+      <div class="brand-text">
+        <strong>Quincaillerie Takku Liggey</strong>
+        <span>Espace client — Commande en ligne</span>
+      </div>
+    </a>
+
+    <nav class="boutique-nav">
+      <a routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+      <a routerLink="/mes-commandes" routerLinkActive="active" *ngIf="clientAuth.isAuthenticated()">Mes commandes</a>
+      <a routerLink="/panier" routerLinkActive="active" class="panier-link">
+        🛒 Panier
+        <span class="panier-badge" *ngIf="panier.totalArticles() > 0">{{ panier.totalArticles() }}</span>
+      </a>
+
+      <ng-container *ngIf="clientAuth.isAuthenticated(); else notLoggedIn">
+        <span class="client-name">{{ clientAuth.currentClient()?.prenom }}</span>
+        <button class="btn btn-outline btn-sm" (click)="logout()">Déconnexion</button>
+      </ng-container>
+      <ng-template #notLoggedIn>
+        <a routerLink="/connexion" class="btn btn-primary btn-sm">Se connecter</a>
+      </ng-template>
+    </nav>
+  </header>
+
+  <main class="boutique-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

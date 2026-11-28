@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div>
+    <h2>{{ isEdit ? 'Modifier le produit' : 'Nouveau produit' }}</h2>
+    <p>Renseignez les informations du produit</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="photo-section">
+    <div class="photo-preview">
+      <img *ngIf="photoPreview" [src]="photoPreview" alt="Aperçu du produit" />
+      <span *ngIf="!photoPreview" class="photo-placeholder">📦</span>
+    </div>
+    <div class="photo-upload">
+      <label for="photo" class="btn btn-outline btn-sm">Choisir une photo</label>
+      <input id="photo" type="file" accept="image/*" (change)="onPhotoSelected($event)" hidden />
+      <span class="photo-hint">JPG ou PNG, 4 Mo maximum</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="form-field">
+      <label for="reference">Référence</label>
+      <input id="reference" type="text" formControlName="reference" />
+    </div>
+    <div class="form-field">
+      <label for="designation">Désignation</label>
+      <input id="designation" type="text" formControlName="designation" />
+    </div>
+    <div class="form-field">
+      <label for="categorie_id">Catégorie</label>
+      <select id="categorie_id" formControlName="categorie_id">
+        <option [ngValue]="null" disabled>Sélectionner une catégorie</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.nom }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="prixAchat">Prix d'achat (FCFA)</label>
+      <input id="prixAchat" type="number" formControlName="prixAchat" />
+    </div>
+    <div class="form-field">
+      <label for="prixVente">Prix de vente (FCFA)</label>
+      <input id="prixVente" type="number" formControlName="prixVente" />
+    </div>
+    <div class="form-field">
+      <label for="quantiteStock">Quantité en stock</label>
+      <input id="quantiteStock" type="number" formControlName="quantiteStock" />
+    </div>
+    <div class="form-field">
+      <label for="seuilAlerte">Seuil d'alerte</label>
+      <input id="seuilAlerte" type="number" formControlName="seuilAlerte" />
+    </div>
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="form-actions">
+    <a routerLink="/admin/produits" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

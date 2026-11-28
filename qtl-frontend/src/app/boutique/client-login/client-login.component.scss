@@ -1,0 +1,12 @@
+.auth-card {
+  max-width: 400px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: var(--qtl-shadow);
+}
+h2 { font-size: 1.2rem; }
+.subtitle { color: var(--qtl-gray); font-size: .85rem; margin-bottom: 1.4rem; }
+.btn-block { width: 100%; justify-content: center; margin-top: .5rem; }
+.switch-link { text-align: center; margin-top: 1.2rem; font-size: .87rem; color: var(--qtl-gray); }

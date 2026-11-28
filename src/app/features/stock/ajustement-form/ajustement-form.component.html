@@ -1,0 +1,36 @@
+<div class="page-header">
+  <div>
+    <h2>Ajustement manuel de stock</h2>
+    <p>À utiliser après un inventaire physique, une casse ou une correction</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field">
+    <label for="produit_id">Produit</label>
+    <select id="produit_id" formControlName="produit_id" (change)="onProduitChange()">
+      <option [ngValue]="null" disabled>Sélectionner un produit</option>
+      <option *ngFor="let p of produits" [ngValue]="p.id">{{ p.designation }}</option>
+    </select>
+    <span class="hint" *ngIf="stockActuel !== null">Stock actuel en base : {{ stockActuel }}</span>
+  </div>
+
+  <div class="form-field">
+    <label for="nouvelle_quantite">Nouvelle quantité (constatée)</label>
+    <input id="nouvelle_quantite" type="number" formControlName="nouvelle_quantite" min="0" />
+  </div>
+
+  <div class="form-field">
+    <label for="motif">Motif de l'ajustement</label>
+    <input id="motif" type="text" formControlName="motif" placeholder="Inventaire physique, casse, erreur de saisie…" />
+  </div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="form-actions">
+    <a routerLink="/admin/stock" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : "Enregistrer l'ajustement" }}
+    </button>
+  </div>
+</form>

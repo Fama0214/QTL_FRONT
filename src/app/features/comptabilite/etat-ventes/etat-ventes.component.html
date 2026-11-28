@@ -1,0 +1,53 @@
+<div class="page-header">
+  <div>
+    <h2>État des ventes</h2>
+    <p>Synthèse des ventes sur une période donnée</p>
+  </div>
+</div>
+
+<div class="card filters-card">
+  <div class="form-field">
+    <label for="debut">Du</label>
+    <input id="debut" type="date" [(ngModel)]="debut" />
+  </div>
+  <div class="form-field">
+    <label for="fin">Au</label>
+    <input id="fin" type="date" [(ngModel)]="fin" />
+  </div>
+  <button class="btn btn-primary" (click)="fetch()">Appliquer</button>
+</div>
+
+<div class="stats-grid" *ngIf="etat">
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ etat.nombreVentes }}</div>
+      <div class="stat-label">Factures émises</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ etat.chiffreAffaires | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Chiffre d'affaires</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" *ngIf="etat && etat.factures.length > 0">
+  <table class="qtl-table">
+    <thead>
+      <tr><th>Date</th><th>Client</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of etat.factures">
+        <td>{{ f.dateEmission | date:'dd/MM/yyyy' }}</td>
+        <td>{{ f.commande?.client?.nom }} {{ f.commande?.client?.prenom }}</td>
+        <td>{{ f.total | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="etat && etat.factures.length === 0">
+  <p>Aucune vente sur cette période.</p>
+</div>
+<p *ngIf="loading">Chargement…</p>

@@ -1,0 +1,61 @@
+<div class="page-header">
+  <div>
+    <h2>Nouvelle commande</h2>
+    <p>Sélectionnez un client et ajoutez les produits commandés</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field client-field">
+    <label for="client_id">Client</label>
+    <select id="client_id" formControlName="client_id">
+      <option [ngValue]="null" disabled>Sélectionner un client</option>
+      <option *ngFor="let c of clients" [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+    </select>
+  </div>
+
+  <table class="qtl-table lignes-table" formArrayName="lignes">
+    <thead>
+      <tr><th>Produit</th><th>Stock dispo.</th><th>Quantité</th><th>Prix unitaire</th><th>Sous-total</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i">
+        <td>
+          <select formControlName="produit_id" (change)="onProduitChange(i)">
+            <option [ngValue]="null" disabled>Choisir…</option>
+            <option *ngFor="let p of produits" [ngValue]="p.id">
+              {{ p.designation }} — Stock : {{ p.quantiteStock }} — {{ p.prixVente | number:'1.0-0' }} FCFA
+            </option>
+          </select>
+        </td>
+        <td class="stock-cell">
+          <span
+            class="badge"
+            [ngClass]="stockDisponible(ligne.get('produit_id')?.value) > 0 ? 'badge-success' : 'badge-danger'"
+            *ngIf="ligne.get('produit_id')?.value as pid"
+          >
+            {{ stockDisponible(pid) }}
+          </span>
+        </td>
+        <td><input type="number" formControlName="quantite" min="1" /></td>
+        <td><input type="number" formControlName="prixUnitaire" min="0" /></td>
+        <td>{{ (ligne.get('quantite')?.value * ligne.get('prixUnitaire')?.value) | number:'1.0-0' }} FCFA</td>
+        <td><button type="button" class="btn btn-danger btn-sm" (click)="supprimerLigne(i)">✕</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button type="button" class="btn btn-outline btn-sm" (click)="ajouterLigne()">+ Ajouter une ligne</button>
+
+  <div class="total-row">Total : <strong>{{ totalGeneral | number:'1.0-0' }} FCFA</strong></div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+
+  <div class="form-actions">
+    <a routerLink="/admin/commandes" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : 'Enregistrer la commande' }}
+    </button>
+  </div>
+</form>

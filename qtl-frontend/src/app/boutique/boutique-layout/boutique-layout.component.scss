@@ -1,0 +1,37 @@
+.boutique-shell { min-height: 100vh; background: var(--qtl-bg); }
+
+.boutique-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 0.9rem 2rem;
+  border-bottom: 1px solid var(--qtl-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--qtl-ink); }
+.brand-logo {
+  width: 40px; height: 40px; border-radius: 9px;
+  background: var(--qtl-orange); color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 1rem; }
+.brand-text span { font-size: .72rem; color: var(--qtl-gray); }
+
+.boutique-nav { display: flex; align-items: center; gap: 1.4rem; }
+.boutique-nav a { color: var(--qtl-ink); font-weight: 600; font-size: .92rem; }
+.boutique-nav a.active { color: var(--qtl-orange-dark); }
+
+.panier-link { position: relative; }
+.panier-badge {
+  background: var(--qtl-orange); color: #fff; font-size: .68rem; font-weight: 800;
+  border-radius: 999px; padding: 1px 6px; margin-left: 4px;
+}
+
+.client-name { font-weight: 700; color: var(--qtl-green-dark); font-size: .9rem; }
+
+.boutique-content { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }

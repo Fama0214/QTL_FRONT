@@ -1,0 +1,56 @@
+<div class="page-header">
+  <div>
+    <h2>Tableau de bord</h2>
+    <p>Vue d'ensemble de l'activité de la Quincaillerie Takku Liggey</p>
+  </div>
+</div>
+
+<div class="stats-grid" *ngIf="stats">
+  <div class="card stat-card">
+    <span class="stat-icon">📦</span>
+    <div>
+      <div class="stat-value">{{ stats.produitsCount }}</div>
+      <div class="stat-label">Produits référencés</div>
+    </div>
+  </div>
+
+  <div class="card stat-card">
+    <span class="stat-icon">🧾</span>
+    <div>
+      <div class="stat-value">{{ stats.commandesEnAttente }}</div>
+      <div class="stat-label">Commandes en attente</div>
+    </div>
+  </div>
+
+  <div class="card stat-card">
+    <span class="stat-icon">💰</span>
+    <div>
+      <div class="stat-value">{{ stats.chiffreAffairesMois | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Chiffre d'affaires du mois</div>
+    </div>
+  </div>
+</div>
+
+<div class="card alerts-card" *ngIf="isGerantOuAdmin && stats && stats.alertesStock.length > 0">
+  <h3>⚠️ Alertes de stock bas</h3>
+  <p class="alerts-note">Ces alertes ne sont visibles que par le Gérant et l'Administrateur.</p>
+  <table class="qtl-table">
+    <thead>
+      <tr><th>Référence</th><th>Désignation</th><th>Stock actuel</th><th>Seuil</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of stats.alertesStock">
+        <td>{{ p.reference }}</td>
+        <td>{{ p.designation }}</td>
+        <td><span class="badge badge-danger">{{ p.quantiteStock }}</span></td>
+        <td>{{ p.seuilAlerte }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="isGerantOuAdmin && stats && stats.alertesStock.length === 0">
+  <p>✅ Aucune alerte de stock pour le moment.</p>
+</div>
+
+<div class="card" *ngIf="loading">Chargement…</div>

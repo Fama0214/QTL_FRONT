@@ -1,0 +1,11 @@
+<header class="topbar">
+  <div class="spacer"></div>
+  <div class="user-box" *ngIf="auth.currentUser() as user">
+    <div class="user-info">
+      <strong>{{ user.nom }}</strong>
+      <span class="role-badge">{{ roleLabel(user.role) }}</span>
+    </div>
+    <div class="avatar">{{ user.nom.charAt(0) }}</div>
+    <button class="btn btn-outline btn-sm" (click)="logout()">Déconnexion</button>
+  </div>
+</header>

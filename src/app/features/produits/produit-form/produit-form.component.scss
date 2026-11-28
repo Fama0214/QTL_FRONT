@@ -1,0 +1,26 @@
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1.2rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+
+.photo-section {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--qtl-border);
+}
+.photo-preview {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  background: var(--qtl-orange-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-placeholder { font-size: .8rem; color: var(--qtl-gray); text-align: center; padding: 0 .4rem; }
+.photo-upload { display: flex; flex-direction: column; gap: .4rem; align-items: flex-start; }
+.photo-hint { font-size: .75rem; color: var(--qtl-gray); }

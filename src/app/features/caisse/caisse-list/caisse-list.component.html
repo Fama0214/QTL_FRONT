@@ -1,0 +1,54 @@
+<div class="page-header">
+  <div>
+    <h2>Caisse</h2>
+    <p>Encaissements, décaissements et solde courant</p>
+  </div>
+  <a routerLink="/admin/caisse/nouvelle" class="btn btn-primary">+ Nouvelle opération</a>
+</div>
+
+<div class="stats-grid" *ngIf="resume">
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ resume.solde | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Solde de caisse</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ resume.totalEncaissements | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Total encaissements</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ resume.totalDecaissements | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Total décaissements</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" *ngIf="resume && resume.operations.length > 0">
+  <table class="qtl-table">
+    <thead>
+      <tr><th>Date</th><th>Type</th><th>Motif</th><th>Mode de paiement</th><th>Montant</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let op of resume.operations">
+        <td>{{ op.dateOperation | date:'dd/MM/yyyy' }}</td>
+        <td>
+          <span class="badge" [ngClass]="op.type === 'encaissement' ? 'badge-success' : 'badge-danger'">
+            {{ op.type === 'encaissement' ? 'Encaissement' : 'Décaissement' }}
+          </span>
+        </td>
+        <td>{{ op.motif }}</td>
+        <td>{{ modePaiementLabel(op.modePaiement) }}</td>
+        <td>{{ op.montant | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" *ngIf="resume && resume.operations.length === 0">
+  <p>Aucune opération de caisse enregistrée.</p>
+</div>
+<p *ngIf="loading">Chargement…</p>

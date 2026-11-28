@@ -1,0 +1,42 @@
+<div class="page-header">
+  <div>
+    <h2>Personnel</h2>
+    <p>Employés de la Quincaillerie Takku Liggey</p>
+  </div>
+  <div class="header-actions">
+    <a routerLink="/admin/personnel/pointage" class="btn btn-outline">Pointage du jour</a>
+    <a routerLink="/admin/personnel/nouveau" class="btn btn-primary">+ Nouvel employé</a>
+  </div>
+</div>
+
+<p class="success-msg" *ngIf="successMessage">{{ successMessage }}</p>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && personnel.length > 0">
+    <thead>
+      <tr><th>Nom</th><th>Poste</th><th>Téléphone</th><th>Salaire mensuel</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of personnel">
+        <td>{{ p.nom }} {{ p.prenom }}</td>
+        <td>{{ p.poste }}</td>
+        <td>{{ p.telephone }}</td>
+        <td>{{ p.salaire ? (p.salaire | number:'1.0-0') + ' FCFA' : '—' }}</td>
+        <td class="actions">
+          <a [routerLink]="['/admin/personnel', p.id, 'modifier']" class="btn btn-outline btn-sm">Modifier</a>
+          <button
+            *ngIf="p.salaire"
+            class="btn btn-success btn-sm"
+            [disabled]="payingId === p.id"
+            (click)="payerSalaire(p)"
+          >
+            {{ payingId === p.id ? '…' : 'Payer le salaire' }}
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="supprimer(p)">Retirer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && personnel.length === 0">Aucun employé enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

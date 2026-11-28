@@ -1,0 +1,10 @@
+.tabs { display: flex; gap: .5rem; margin-bottom: 1.2rem; }
+.tab {
+  background: #fff; border: 1px solid var(--qtl-border); border-radius: 8px;
+  padding: .5rem 1rem; font-weight: 600; cursor: pointer; color: var(--qtl-gray);
+}
+.tab.active { background: var(--qtl-orange); color: #fff; border-color: var(--qtl-orange); }
+.compte-card { margin-bottom: 1rem; }
+.compte-card h3 { font-size: .95rem; margin-bottom: .8rem; color: var(--qtl-green-dark); }
+.total-row td { font-weight: 800; background: var(--qtl-bg); }
+.negatif { color: var(--qtl-danger); }

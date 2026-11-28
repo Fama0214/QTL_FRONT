@@ -1,0 +1,29 @@
+.topbar {
+  height: 62px;
+  background: #fff;
+  border-bottom: 1px solid var(--qtl-border);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+.spacer { flex: 1; }
+.user-box { display: flex; align-items: center; gap: .8rem; }
+.user-info { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.user-info strong { font-size: .88rem; }
+.role-badge {
+  font-size: .68rem;
+  color: var(--qtl-orange-dark);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--qtl-orange);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}

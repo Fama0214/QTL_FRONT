@@ -1,0 +1,47 @@
+<div class="page-header">
+  <div><h2>Votre panier</h2></div>
+</div>
+
+<div class="card" *ngIf="succes">
+  <p class="succes-msg">✅ Votre commande a bien été enregistrée ! Elle sera traitée par notre équipe.</p>
+  <a routerLink="/mes-commandes" class="btn btn-primary">Voir mes commandes</a>
+</div>
+
+<ng-container *ngIf="!succes">
+  <div class="card" *ngIf="panier.items().length > 0">
+    <table class="qtl-table">
+      <thead>
+        <tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ligne of panier.items()">
+          <td>{{ ligne.produit.designation }}</td>
+          <td>{{ ligne.produit.prixVente | number:'1.0-0' }} FCFA</td>
+          <td class="qte-cell">
+            <button class="btn btn-outline btn-sm" (click)="decrementer(ligne.produit.id, ligne.quantite)">−</button>
+            {{ ligne.quantite }}
+            <button class="btn btn-outline btn-sm" (click)="incrementer(ligne.produit.id, ligne.quantite)">+</button>
+          </td>
+          <td>{{ (ligne.produit.prixVente * ligne.quantite) | number:'1.0-0' }} FCFA</td>
+          <td><button class="btn btn-danger btn-sm" (click)="retirer(ligne.produit.id)">✕</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-row">Total : <strong>{{ panier.totalGeneral() | number:'1.0-0' }} FCFA</strong></div>
+
+    <p class="form-error" *ngIf="erreur">{{ erreur }}</p>
+
+    <div class="actions">
+      <a routerLink="/catalogue" class="btn btn-outline">Continuer mes achats</a>
+      <button class="btn btn-success" [disabled]="envoi" (click)="validerCommande()">
+        {{ envoi ? 'Envoi…' : 'Valider ma commande' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="panier.items().length === 0">
+    <p>Votre panier est vide.</p>
+    <a routerLink="/catalogue" class="btn btn-primary">Parcourir le catalogue</a>
+  </div>
+</ng-container>

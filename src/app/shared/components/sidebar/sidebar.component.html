@@ -1,0 +1,20 @@
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">QTL</div>
+    <div class="brand-name">
+      <strong>QTL</strong>
+      <span>Quincaillerie Takku Liggey</span>
+    </div>
+  </div>
+
+  <nav>
+    <a
+      *ngFor="let item of visibleItems()"
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      class="nav-link"
+    >
+      {{ item.label }}
+    </a>
+  </nav>
+</aside>

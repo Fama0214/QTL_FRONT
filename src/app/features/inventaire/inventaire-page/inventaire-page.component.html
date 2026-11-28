@@ -1,0 +1,75 @@
+<div class="page-header">
+  <div>
+    <h2>Inventaire</h2>
+    <p>État complet du stock et valorisation de l'entreprise</p>
+  </div>
+</div>
+
+<div class="stats-grid" *ngIf="inventaire">
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ inventaire.nombreProduits }}</div>
+      <div class="stat-label">Références produits</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ inventaire.nombreArticlesEnStock }}</div>
+      <div class="stat-label">Articles en stock (total unités)</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ inventaire.valeurTotaleStock | number:'1.0-0' }} FCFA</div>
+      <div class="stat-label">Valeur totale du stock</div>
+    </div>
+  </div>
+  <div class="card stat-card">
+    <div>
+      <div class="stat-value">{{ inventaire.nombreProduitsEnAlerte }}</div>
+      <div class="stat-label">Produits en alerte de stock</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" *ngIf="inventaire">
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Rechercher une référence ou une désignation…"
+    [(ngModel)]="search"
+  />
+
+  <table class="qtl-table">
+    <thead>
+      <tr>
+        <th>Référence</th>
+        <th>Désignation</th>
+        <th>Catégorie</th>
+        <th>Quantité</th>
+        <th>Prix d'achat unitaire</th>
+        <th>Valeur en stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of produitsFiltres">
+        <td>{{ p.reference }}</td>
+        <td>{{ p.designation }}</td>
+        <td>{{ p.categorie || '—' }}</td>
+        <td>
+          <span class="badge" [ngClass]="p.enAlerte ? 'badge-danger' : 'badge-success'">{{ p.quantiteStock }}</span>
+        </td>
+        <td>{{ p.prixAchat | number:'1.0-0' }} FCFA</td>
+        <td>{{ p.valeurStock | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td colspan="5">Valeur totale du stock affiché</td>
+        <td>{{ inventaire.valeurTotaleStock | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<p *ngIf="loading">Chargement…</p>

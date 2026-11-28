@@ -1,0 +1,55 @@
+<div class="page-header">
+  <div>
+    <h2>Statistiques</h2>
+    <p>Produits les plus vendus, meilleurs clients et principaux fournisseurs</p>
+  </div>
+</div>
+
+<div class="stats-columns">
+  <div class="card">
+    <h3>Top 10 produits vendus</h3>
+    <table class="qtl-table" *ngIf="produits.length > 0">
+      <thead><tr><th>Produit</th><th>Qté vendue</th><th>CA généré</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let s of produits">
+          <td>{{ s.produit?.designation }}</td>
+          <td>{{ s.quantiteVendue }}</td>
+          <td>{{ s.chiffreAffaires | number:'1.0-0' }} FCFA</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="produits.length === 0 && !loading">Pas encore de ventes.</p>
+  </div>
+
+  <div class="card">
+    <h3>Top 10 clients</h3>
+    <table class="qtl-table" *ngIf="clients.length > 0">
+      <thead><tr><th>Client</th><th>Commandes</th><th>Montant total</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let s of clients">
+          <td>{{ s.client.nom }} {{ s.client.prenom }}</td>
+          <td>{{ s.nombreCommandes }}</td>
+          <td>{{ s.montantTotal | number:'1.0-0' }} FCFA</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="clients.length === 0 && !loading">Pas encore de clients.</p>
+  </div>
+
+  <div class="card">
+    <h3>Top 10 fournisseurs</h3>
+    <table class="qtl-table" *ngIf="fournisseurs.length > 0">
+      <thead><tr><th>Fournisseur</th><th>Achats</th><th>Montant total</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let s of fournisseurs">
+          <td>{{ s.fournisseur.nom }}</td>
+          <td>{{ s.nombreAchats }}</td>
+          <td>{{ s.montantTotal | number:'1.0-0' }} FCFA</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="fournisseurs.length === 0 && !loading">Pas encore de fournisseurs.</p>
+  </div>
+</div>
+
+<p *ngIf="loading">Chargement…</p>

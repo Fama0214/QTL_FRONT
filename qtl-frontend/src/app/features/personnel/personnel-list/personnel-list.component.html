@@ -1,0 +1,25 @@
+<div class="page-header">
+  <div>
+    <h2>Personnel</h2>
+    <p>Employés de la Quincaillerie Takku Liggey</p>
+  </div>
+  <a routerLink="/admin/personnel/nouveau" class="btn btn-primary">+ Nouvel employé</a>
+</div>
+
+<div class="card">
+  <table class="qtl-table" *ngIf="!loading && personnel.length > 0">
+    <thead>
+      <tr><th>Nom</th><th>Poste</th><th>Téléphone</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of personnel">
+        <td>{{ p.nom }} {{ p.prenom }}</td>
+        <td>{{ p.poste }}</td>
+        <td>{{ p.telephone }}</td>
+        <td><button class="btn btn-danger btn-sm" (click)="supprimer(p)">Retirer</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="!loading && personnel.length === 0">Aucun employé enregistré.</p>
+  <p *ngIf="loading">Chargement…</p>
+</div>

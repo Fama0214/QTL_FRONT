@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div>
+    <h2>Grand livre &amp; Balance</h2>
+    <p>États comptables détaillés par compte (plan comptable SYSCOHADA simplifié)</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab" [class.active]="vue === 'grand-livre'" (click)="vue = 'grand-livre'">Grand livre</button>
+  <button class="tab" [class.active]="vue === 'balance'" (click)="vue = 'balance'">Balance</button>
+</div>
+
+<ng-container *ngIf="vue === 'grand-livre'">
+  <div class="card compte-card" *ngFor="let c of comptes">
+    <h3>{{ c.compte }}</h3>
+    <table class="qtl-table">
+      <thead>
+        <tr><th>Date</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of c.mouvements">
+          <td>{{ m.date | date:'dd/MM/yyyy' }}</td>
+          <td>{{ m.libelle }}</td>
+          <td>{{ m.sens === 'debit' ? (m.montant | number:'1.0-0') + ' FCFA' : '' }}</td>
+          <td>{{ m.sens === 'credit' ? (m.montant | number:'1.0-0') + ' FCFA' : '' }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="2">Total</td>
+          <td>{{ c.totalDebit | number:'1.0-0' }} FCFA</td>
+          <td>{{ c.totalCredit | number:'1.0-0' }} FCFA</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <p *ngIf="!loading && comptes.length === 0">Aucune écriture enregistrée.</p>
+</ng-container>
+
+<div class="card" *ngIf="vue === 'balance'">
+  <table class="qtl-table" *ngIf="balance.length > 0">
+    <thead>
+      <tr><th>Compte</th><th>Total débit</th><th>Total crédit</th><th>Solde</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of balance">
+        <td>{{ b.compte }}</td>
+        <td>{{ b.totalDebit | number:'1.0-0' }} FCFA</td>
+        <td>{{ b.totalCredit | number:'1.0-0' }} FCFA</td>
+        <td [class.negatif]="b.solde < 0">{{ b.solde | number:'1.0-0' }} FCFA</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td>Total général</td>
+        <td>{{ totalDebitBalance | number:'1.0-0' }} FCFA</td>
+        <td>{{ totalCreditBalance | number:'1.0-0' }} FCFA</td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+  <p *ngIf="balance.length === 0">Aucune écriture enregistrée.</p>
+</div>
+
+<p *ngIf="loading">Chargement…</p>

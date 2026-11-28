@@ -1,0 +1,62 @@
+<div class="page-header">
+  <div>
+    <h2>Nouvel achat</h2>
+    <p>Enregistrer une réception de marchandises</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-field fournisseur-field">
+    <label for="fournisseur_id">Fournisseur</label>
+    <select id="fournisseur_id" formControlName="fournisseur_id">
+      <option [ngValue]="null" disabled>Sélectionner un fournisseur</option>
+      <option *ngFor="let f of fournisseurs" [ngValue]="f.id">{{ f.nom }}</option>
+    </select>
+  </div>
+
+  <table class="qtl-table lignes-table" formArrayName="lignes">
+    <thead>
+      <tr><th>Produit</th><th>Stock actuel</th><th>Prix de vente</th><th>Quantité achetée</th><th>Prix d'achat unitaire</th><th>Sous-total</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i">
+        <td>
+          <select formControlName="produit_id">
+            <option [ngValue]="null" disabled>Choisir…</option>
+            <option *ngFor="let p of produits" [ngValue]="p.id">{{ p.designation }}</option>
+          </select>
+        </td>
+        <td class="stock-cell">
+          <span
+            class="badge"
+            [ngClass]="stockActuel(ligne.get('produit_id')?.value) > 0 ? 'badge-success' : 'badge-danger'"
+            *ngIf="ligne.get('produit_id')?.value as pid"
+          >
+            {{ stockActuel(pid) }}
+          </span>
+        </td>
+        <td class="prix-vente-cell">
+          <span *ngIf="ligne.get('produit_id')?.value as pid">{{ prixVenteActuel(pid) | number:'1.0-0' }} FCFA</span>
+        </td>
+        <td><input type="number" formControlName="quantite" min="1" /></td>
+        <td><input type="number" formControlName="prixUnitaire" min="0" /></td>
+        <td>{{ (ligne.get('quantite')?.value * ligne.get('prixUnitaire')?.value) | number:'1.0-0' }} FCFA</td>
+        <td><button type="button" class="btn btn-danger btn-sm" (click)="supprimerLigne(i)">✕</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button type="button" class="btn btn-outline btn-sm" (click)="ajouterLigne()">+ Ajouter une ligne</button>
+
+  <div class="total-row">Total : <strong>{{ totalGeneral | number:'1.0-0' }} FCFA</strong></div>
+
+  <p class="form-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+
+  <div class="form-actions">
+    <a routerLink="/admin/achats" class="btn btn-outline">Annuler</a>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      {{ saving ? 'Enregistrement…' : "Enregistrer l'achat" }}
+    </button>
+  </div>
+</form>

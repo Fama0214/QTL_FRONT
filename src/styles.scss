@@ -1,0 +1,131 @@
+/* ============================================================
+   QTL — Quincaillerie Takku Liggey
+   Thème global : orange (identité produit / quincaillerie)
+   et vert (validation, disponibilité, croissance)
+   ============================================================ */
+:root {
+  --qtl-orange: #E67E22;
+  --qtl-orange-dark: #C1620B;
+  --qtl-orange-light: #FDEBD8;
+  --qtl-green: #1E8449;
+  --qtl-green-dark: #145A32;
+  --qtl-green-light: #E4F5EA;
+  --qtl-ink: #1B2631;
+  --qtl-gray: #5D6D7E;
+  --qtl-border: #E2E5E9;
+  --qtl-bg: #F7F8FA;
+  --qtl-white: #FFFFFF;
+  --qtl-danger: #C0392B;
+  --qtl-radius: 10px;
+  --qtl-shadow: 0 1px 3px rgba(27, 38, 49, 0.08), 0 1px 2px rgba(27, 38, 49, 0.06);
+  --qtl-logo-bg-start: #F5A431;
+  --qtl-logo-bg-end: #DB7318;
+  --qtl-logo-text: #0F7A3D;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--qtl-bg);
+  color: var(--qtl-ink);
+}
+
+h1, h2, h3, h4 { margin: 0 0 .5rem; color: var(--qtl-ink); }
+
+a { color: var(--qtl-orange-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: none;
+  border-radius: var(--qtl-radius);
+  padding: .55rem 1.1rem;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .15s ease;
+}
+.btn:hover { filter: brightness(0.94); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.btn-primary { background: var(--qtl-orange); color: #fff; }
+.btn-success { background: var(--qtl-green); color: #fff; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--qtl-border);
+  color: var(--qtl-ink);
+}
+.btn-danger { background: var(--qtl-orange-dark); color: #fff; }
+.btn-sm { padding: .35rem .7rem; font-size: .82rem; }
+
+.card {
+  background: var(--qtl-white);
+  border-radius: var(--qtl-radius);
+  box-shadow: var(--qtl-shadow);
+  padding: 1.25rem;
+}
+
+table.qtl-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--qtl-white);
+  border-radius: var(--qtl-radius);
+  overflow: hidden;
+}
+table.qtl-table th {
+  background: var(--qtl-green-dark);
+  color: #fff;
+  text-align: left;
+  padding: .7rem .9rem;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+table.qtl-table td {
+  padding: .65rem .9rem;
+  border-bottom: 1px solid var(--qtl-border);
+  font-size: .9rem;
+}
+table.qtl-table tr:last-child td { border-bottom: none; }
+table.qtl-table tr:hover td { background: var(--qtl-orange-light); }
+
+.badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.badge-success { background: var(--qtl-green-light); color: var(--qtl-green-dark); }
+.badge-warning { background: #FCF3CF; color: #7D6608; }
+.badge-danger { background: #FADBD8; color: var(--qtl-danger); }
+.badge-neutral { background: #EAECEE; color: var(--qtl-gray); }
+
+.form-field { margin-bottom: 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.form-field label { font-size: .85rem; font-weight: 600; color: var(--qtl-gray); }
+.form-field input, .form-field select, .form-field textarea {
+  border: 1px solid var(--qtl-border);
+  border-radius: 8px;
+  padding: .55rem .7rem;
+  font-size: .92rem;
+  font-family: inherit;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: none;
+  border-color: var(--qtl-orange);
+  box-shadow: 0 0 0 3px var(--qtl-orange-light);
+}
+.form-error { color: var(--qtl-danger); font-size: .78rem; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.page-header p { color: var(--qtl-gray); margin: .2rem 0 0; font-size: .9rem; }
