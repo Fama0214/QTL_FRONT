@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ProduitService } from '../../../core/services/produit.service';
 import { Produit } from '../../../core/models/models';
+import { photoUrl as buildPhotoUrl } from '../../../core/utils/photo-url';
 
 @Component({
   selector: 'app-produit-list',

@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ProduitService } from '../../../core/services/produit.service';
 import { CategorieService } from '../../../core/services/categorie.service';
 import { Categorie } from '../../../core/models/models';
+import {photoUrl, photoUrl as buildPhotoUrl} from '../../../core/utils/photo-url';
 
 @Component({
   selector: 'app-produit-form',
@@ -14,6 +15,9 @@ import { Categorie } from '../../../core/models/models';
   styleUrl: './produit-form.component.scss',
 })
 export class ProduitFormComponent implements OnInit {
+  photoUrl(photo?: string | null): string {
+    return buildPhotoUrl(photo);
+  }
   isEdit = false;
   produitId: number | null = null;
   saving = false;
@@ -52,7 +56,7 @@ export class ProduitFormComponent implements OnInit {
       this.produitId = Number(idParam);
       this.produitService.get(this.produitId).subscribe((p) => {
         this.form.patchValue(p as any);
-        this.photoPreview = p.photo || null;
+        this.photoPreview = p.photo ? photoUrl(p.photo) : null;
       });
     }
   }

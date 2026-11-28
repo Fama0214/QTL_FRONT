@@ -32,7 +32,7 @@
     <tbody>
       <tr *ngFor="let p of produits">
         <td class="photo-cell">
-          <img *ngIf="p.photo" [src]="p.photo" alt="{{ p.designation }}" />
+          <img *ngIf="p.photo" [src]="'https://qtl-app.onrender.com' + p.photo" alt="{{ p.designation }}" />
           <span *ngIf="!p.photo" class="photo-placeholder-sm">📦</span>
         </td>
         <td>{{ p.reference }}</td>

@@ -5,6 +5,8 @@ import { BoutiqueService } from '../../core/services/boutique.service';
 import { CategorieService } from '../../core/services/categorie.service';
 import { PanierService } from '../../core/services/panier.service';
 import { Categorie, ProduitCatalogue } from '../../core/models/models';
+import { photoUrl as buildPhotoUrl } from '../../core/utils/photo-url';
+
 
 @Component({
   selector: 'app-catalogue',
@@ -14,6 +16,7 @@ import { Categorie, ProduitCatalogue } from '../../core/models/models';
   styleUrl: './catalogue.component.scss',
 })
 export class CatalogueComponent implements OnInit {
+  photoUrl = photoUrl;
   produits: ProduitCatalogue[] = [];
   categories: Categorie[] = [];
   loading = true;
