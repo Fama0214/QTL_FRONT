@@ -38,3 +38,10 @@
 .client-name { font-weight: 700; color: var(--qtl-green-dark); font-size: .9rem; }
 
 .boutique-content { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.boutique-header { background: var(--qtl-green-dark, #1b5e20); border-bottom: none; }
+.brand { color: #fff; }
+.brand-text span { color: rgba(255,255,255,.8); }
+.boutique-nav a { color: #fff; }
+.boutique-nav a.active { color: #ffd54f; }
+.client-name { color: #fff; }
