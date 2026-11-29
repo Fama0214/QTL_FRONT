@@ -22,7 +22,7 @@
 <div class="produits-grid" *ngIf="!loading">
   <div class="card produit-card" *ngFor="let p of produits">
     <div class="produit-image">
-      <img *ngIf="p.photo" [src]="'https://qtl-app.onrender.com' + p.photo" alt="{{ p.designation }}" />
+      <img *ngIf="p.photo" [src]="(p.photo.startsWith('http') ? p.photo : 'https://qtl-app.onrender.com' + p.photo)" alt="{{ p.designation }}" />
       <span *ngIf="!p.photo" class="no-photo">Photo indisponible</span>
     </div>
     <div class="produit-info">
