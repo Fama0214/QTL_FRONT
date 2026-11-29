@@ -22,7 +22,12 @@
 <div class="produits-grid" *ngIf="!loading">
   <div class="card produit-card" *ngFor="let p of produits">
     <div class="produit-image">
-      <img *ngIf="p.photo" [src]="(p.photo.startsWith('http') ? p.photo : 'https://qtl-app.onrender.com' + p.photo)" alt="{{ p.designation }}" />
+      <ng-container *ngIf="p.photo">
+        <img class="zoomable" [src]="(p.photo.startsWith('http') ? p.photo : 'https://qtl-app.onrender.com' + p.photo)" alt="{{ p.designation }}" (click)="dlg.showModal()" />
+        <dialog #dlg class="lightbox" (click)="dlg.close()">
+          <img [src]="(p.photo.startsWith('http') ? p.photo : 'https://qtl-app.onrender.com' + p.photo)" alt="{{ p.designation }}" />
+        </dialog>
+      </ng-container>
       <span *ngIf="!p.photo" class="no-photo">Photo indisponible</span>
     </div>
     <div class="produit-info">

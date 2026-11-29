@@ -36,3 +36,24 @@
 .prix { font-weight: 800; color: var(--qtl-green-dark); }
 
 :host > h1, :host > h2, :host > p, :host > .page-title, :host > .page-subtitle { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+
+.zoomable { cursor: zoom-in; }
+dialog.lightbox {
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.88); }
+dialog.lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 92vh;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
