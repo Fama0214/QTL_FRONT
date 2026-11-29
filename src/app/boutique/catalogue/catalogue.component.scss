@@ -34,3 +34,5 @@
 .categorie { font-size: .72rem; color: var(--qtl-gray); text-transform: uppercase; font-weight: 700; }
 .produit-info h3 { font-size: .98rem; margin: .2rem 0 .4rem; }
 .prix { font-weight: 800; color: var(--qtl-green-dark); }
+
+:host > h1, :host > h2, :host > p, :host > .page-title, :host > .page-subtitle { color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
