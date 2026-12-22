@@ -23,6 +23,14 @@ export class FactureListComponent implements OnInit {
     });
   }
 
+  voirPdf(f: Facture): void {
+    this.factureService.ouvrirPdf(f.id);
+  }
+
+  telechargerPdf(f: Facture): void {
+    this.factureService.telecharger(f.id);
+  }
+
   telechargerUrl(f: Facture): string {
     return this.factureService.telechargerUrl(f.id);
   }
