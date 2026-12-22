@@ -65,6 +65,12 @@ export class CommandeListComponent implements OnInit {
     }[mode || ''] || '—';
   }
 
+  voirFacture(c: Commande): void {
+    if (c.facture) {
+      this.factureService.ouvrirPdf(c.facture.id);
+    }
+  }
+
   genererFacture(c: Commande): void {
     this.generatingId = c.id;
     this.errorMessage = '';
