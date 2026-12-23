@@ -17,7 +17,7 @@
         <td>{{ total(c) | number:'1.0-0' }} FCFA</td>
         <td><span class="badge" [ngClass]="etatClass(c.etat)">{{ etatLabel(c.etat) }}</span></td>
         <td>
-          <a *ngIf="c.facture" [href]="c.facture.cheminPDF" target="_blank" class="btn btn-outline btn-sm">Télécharger</a>
+          <button type="button" *ngIf="c.facture" class="btn btn-outline btn-sm" (click)="telechargerFacture(c)">Télécharger</button>
           <span *ngIf="!c.facture" class="text-muted">En attente</span>
         </td>
       </tr>
